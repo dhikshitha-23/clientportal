@@ -40,3 +40,4 @@ th{background:var(--l);color:var(--pd)}
 .ms{display:flex;gap:.5rem;align-items:center;padding:.2rem 0}.ms input{width:auto}
 @media(max-width:800px){#side{transform:translateX(-100%)}body.open #side{transform:none}.main{margin-left:0}.burger{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
