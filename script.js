@@ -123,7 +123,7 @@ function dark() { document.body.classList.toggle('dark'); localStorage.setItem('
 if (localStorage.getItem('cp_dark')) document.body.classList.add('dark');
 
 /* ---------- Login / Register ---------- */
-function enter(u) { sessionStorage.setItem('cp_uid', u.id); $('#auth').hidden = true; $('#app').hidden = false; $('#who').textContent = u.name + ' (' + u.role + ')'; thread = null; go('dashboard'); }
+function enter(u) { sessionStorage.setItem('cp_uid', u.id); $('#auth').hidden = true; $('#auth').style.display = 'none'; $('#app').hidden = false; $('#who').textContent = u.name + ' (' + u.role + ')'; thread = null; go('dashboard'); }
 function login(ev) {
   ev.preventDefault();
   const u = db.users.find(x => x.email == val('aEmail').toLowerCase() && x.pass == val('aPass'));
