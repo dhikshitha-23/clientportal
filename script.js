@@ -102,7 +102,7 @@ const cur = document.body.dataset.page || '';
 function go(p) { if (p != cur) { location.href = p + '.html'; return; } page = p; $('#view').innerHTML = R[p](); document.body.classList.remove('open'); }
 function shell() {
   const u = me(), n = NAV[u.role];
-  $('#who').textContent = u.name + ' (' + u.role + ')';
+  $('#who').textContent = (u.role == 'admin' ? (sessionStorage.getItem('cp_aname') || u.name) + ' (Admin)' : u.name);
   $('#title').textContent = n.find(x => x[0] == cur)[2];
   $('#nav').innerHTML = n.map(x => `<a class="${x[0] == cur ? 'on' : ''}" href="${x[0]}.html">${x[1]} ${x[2]}</a>`).join('');
   go(cur);
@@ -132,7 +132,13 @@ function enter(u) { sessionStorage.setItem('cp_uid', u.id); location.href = 'das
 function login(ev) {
   ev.preventDefault();
   const u = db.users.find(x => x.email == val('aEmail').toLowerCase() && x.pass == val('aPass'));
-  if (u) enter(u); else $('#aMsg').textContent = 'Wrong email or password. New here? Choose Create client account.';
+  if (!u) return $('#aMsg').textContent = 'Wrong email or password. New here? Choose Create client account.';
+  if (u.role == 'admin') {
+    const nm = val('aName');
+    if (!nm) return $('#aMsg').textContent = 'Admin login: please enter your full name in the name box.';
+    sessionStorage.setItem('cp_aname', nm);
+  }
+  enter(u);
 }
 function register() {
   const em = val('aEmail').toLowerCase(), pw = val('aPass'), nm = val('aName');
